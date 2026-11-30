@@ -8,7 +8,7 @@ I build the verification layer production AI is missing — the checks that catc
 
 ## FailLoud — the done-check for AI agent output
 
-**[FailLoud](https://github.com/Yalakala-Naveen/failloud)** (v0.6.0) — a deterministic verification harness for LLM agent outputs. Agents rarely fail loudly: they return `status: "done"` with placeholder content, claims with no evidence behind them, counts their own records contradict. Every dashboard stays green because the agent graded its own homework. FailLoud reads the output the way a skeptical reviewer would. No model in the verdict path — every verdict is deterministic and explainable line by line.
+**[FailLoud](https://github.com/Yalakala-Naveen/failloud)** (v0.7.0) — a deterministic verification harness for LLM agent outputs. Agents rarely fail loudly: they return `status: "done"` with placeholder content, claims with no evidence behind them, counts their own records contradict. Every dashboard stays green because the agent graded its own homework. FailLoud reads the output the way a skeptical reviewer would. No model in the verdict path — every verdict is deterministic and explainable line by line.
 
 Six checks:
 
@@ -21,7 +21,7 @@ Six checks:
 | FL005 `missing_components` | Required fields present-but-empty, and dead stretches inside segmented deliverables |
 | FL006 `unsupported_answer` | A RAG answer whose citations resolve to nothing retrieved, whose cited sources are empty, or whose numbers appear in no source |
 
-Also in the box: hash-chained verification receipts (a verdict you can prove, not just quote), watch mode, second-pass verification against the system of record (every PASS is provisional until the record confirms it), a LangChain adapter, an MCP server, and a GitHub Action for CI.
+Also in the box: hash-chained verification receipts (a verdict you can prove, not just quote), watch mode, second-pass verification against the system of record (every PASS is provisional until the record confirms it) — since v0.7.0 with read-back: the recheck fetches the record from the target system itself (`--record-url` / `--record-command`), not from a caller-supplied snapshot, a LangChain adapter, an MCP server, and a GitHub Action for CI.
 
 - **Install:** `pip install failloud` — [PyPI](https://pypi.org/project/failloud/)
 - **Try it in your browser:** [FailLoud Playground](https://yalakala-naveen.github.io/failloud/) — paste an agent output, get the failure report. No install, nothing uploaded.
